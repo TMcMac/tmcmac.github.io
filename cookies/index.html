@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Cookie Box</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, warm and gracious, like a handwritten card by the fire.
+   IDEA: a Victorian printed bill of fare and greeting card, lit by warm bulbs on an evening street.
+   PICTURE: a gilt-framed greeting under a swag of warm lights, then framed photographs in cameo rings.
+   COLOUR and TYPE: claret night, ivory paper, gilt, a touch of holly green; IM Fell English SC + EB Garamond.
+   LAYOUT: full-bleed claret greeting, cameo row, ivory bill-of-fare cards centred in rows, quiet sign-off. */
+:root{color-scheme:dark;--bg:#3a0e15;--deep:#260810;--ink:#f6efe2;--soft:#e2cfb4;--gold:#c9a45c;--goldlt:#e6c98a;--paper:#f7f1e5;--text:#2a1d17;--muted:#6e5c4c;--claret:#7d1a26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English SC","EB Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.it{font-family:"IM Fell English",Georgia,serif;font-style:italic}
+
+/* lights */
+.lights{position:relative;height:92px;background:var(--deep)}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{animation:flicker 4s ease-in-out infinite}
+.halo{animation:halo 4s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.82}55%{opacity:.6}70%{opacity:.95}}
+@keyframes halo{0%,100%{opacity:.55}55%{opacity:.2}}
+
+/* greeting */
+.hero{position:relative;background:radial-gradient(ellipse at 50% 0,#5a1621 0,var(--bg) 60%);overflow:hidden;text-align:center;padding-top:clamp(28px,5vw,64px)}
+.snow{position:absolute;inset:0;pointer-events:none}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.4;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(16px,110vh,0)}}
+.frame{position:relative;max-width:760px;margin:0 auto;padding:clamp(36px,6vw,64px) clamp(20px,5vw,64px);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px}
+.frame .c{position:absolute;width:38px;height:38px;color:var(--gold)}
+.c.tl{top:-1px;left:-1px}.c.tr{top:-1px;right:-1px;transform:scaleX(-1)}.c.bl{bottom:-1px;left:-1px;transform:scaleY(-1)}.c.br{bottom:-1px;right:-1px;transform:scale(-1)}
+.pre{color:var(--goldlt);font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,80px);color:var(--ink);margin:.15em 0 .1em;letter-spacing:.01em}
+.orn{display:block;width:min(260px,70%);margin:14px auto;color:var(--gold)}
+.hero p{max-width:560px;margin:0 auto;color:var(--soft);font-size:19px}
+.sig{margin-top:18px;font-size:22px;color:var(--goldlt)}
+.cameos{position:relative;display:flex;justify-content:center;gap:clamp(10px,2.4vw,26px);flex-wrap:wrap;margin:clamp(28px,4vw,44px) auto 0;list-style:none;padding:0}
+.cameos a{display:block;text-decoration:none;color:var(--soft);font-size:14px}
+.cameos img{display:block;width:clamp(58px,10vw,92px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,164,92,.5);transition:transform .25s}
+.cameos a:hover img,.cameos a:focus-visible img{transform:scale(1.06)}
+.cameos span{display:block;margin-top:8px;font-family:"IM Fell English SC",serif}
+
+/* bill of fare */
+.sec{text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+.sec h2{font-size:clamp(34px,5vw,48px);color:var(--ink)}
+.sec p{margin:6px 0 0;color:var(--soft)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1240px;margin:0 auto}
+.card{flex:1 1 320px;max-width:390px;background:var(--paper);color:var(--text);padding:14px;position:relative;display:flex;flex-direction:column;scroll-margin-top:24px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid #cdb489;pointer-events:none}
+.ph{position:relative;margin:0}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid #cdb489}
+.ph figcaption{font-size:13px;font-style:italic;color:var(--muted);margin-top:5px;text-align:center}
+.body{padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px;flex:1;text-align:center}
+.no{font-family:"IM Fell English SC",serif;color:var(--claret);font-size:16px;letter-spacing:.04em}
+.card h3{font-size:30px;color:var(--text)}
+.by{font-size:16px;color:var(--muted);margin-top:-6px}
+.card p{margin:0;font-size:17px}
+.rule{height:9px;color:#b89a62;margin:2px auto;width:120px}
+.alg{font-size:16.5px;color:#5c121c;text-align:left;border-top:1px solid #dcc9a4;border-bottom:1px solid #dcc9a4;padding:8px 2px}
+.alg b{font-family:"IM Fell English SC",serif;font-weight:400;color:var(--claret);font-size:17px}
+.tags{font-size:15.5px;color:#3f5a46;font-style:italic;text-align:left}
+.ing{text-align:left;font-size:16px;color:#3b2c22}
+.ing b,.tags b{font-family:"IM Fell English SC",serif;font-weight:400;font-style:normal;color:var(--text);font-size:16.5px}
+.go{margin-top:auto;align-self:center;display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border:1px solid var(--claret);color:var(--claret);text-decoration:none;font-family:"IM Fell English SC",serif;font-size:17px;letter-spacing:.03em;transition:background .2s,color .2s}
+.go:hover{background:var(--claret);color:var(--paper)}
+.go:focus-visible,.cameos a:focus-visible{outline:2px solid var(--goldlt);outline-offset:3px}
+.src{font-size:13px;color:var(--muted)}
+.note{max-width:720px;margin:clamp(28px,4vw,40px) auto 0;font-size:16px;color:var(--soft);text-align:center;font-style:italic}
+
+footer{background:var(--deep);text-align:center}
+footer h2{font-size:clamp(30px,4.5vw,44px);color:var(--goldlt)}
+footer p{color:var(--soft);margin:10px auto 0;max-width:520px}
+
+@media(prefers-reduced-motion:reduce){.bulb,.halo,.flake{animation:none}.flake{display:none}.cameos img,.go{transition:none}}
+@media(max-width:600px){body{font-size:17px}.lights{height:70px}.hero p{font-size:18px}.cameos span{display:none}.frame .c{width:28px;height:28px}}
+</style>
+</head>
+<body>
+
+<div class="lights" aria-hidden="true"><svg id="lights"></svg></div>
+
+<header class="band hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="frame">
+    <svg class="c tl" viewBox="0 0 38 38" aria-hidden="true"><path d="M1 37V12C1 6 6 1 12 1h25M8 30V14c0-3 3-6 6-6h16" fill="none" stroke="currentColor"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="c tr" viewBox="0 0 38 38" aria-hidden="true"><path d="M1 37V12C1 6 6 1 12 1h25M8 30V14c0-3 3-6 6-6h16" fill="none" stroke="currentColor"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="c bl" viewBox="0 0 38 38" aria-hidden="true"><path d="M1 37V12C1 6 6 1 12 1h25M8 30V14c0-3 3-6 6-6h16" fill="none" stroke="currentColor"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <svg class="c br" viewBox="0 0 38 38" aria-hidden="true"><path d="M1 37V12C1 6 6 1 12 1h25M8 30V14c0-3 3-6 6-6h16" fill="none" stroke="currentColor"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+    <div class="pre it">With the warmest wishes of the season</div>
+    <h1>Season's Greetings</h1>
+    <svg class="orn" viewBox="0 0 260 20" aria-hidden="true"><path d="M0 10h96M164 10h96" stroke="currentColor"/><path d="M130 2c-8 0-14 8-26 8 12 0 18 8 26 8s14-8 26-8c-12 0-18-8-26-8z" fill="none" stroke="currentColor"/><circle cx="130" cy="10" r="2.5" fill="currentColor"/><circle cx="90" cy="10" r="1.6" fill="currentColor"/><circle cx="170" cy="10" r="1.6" fill="currentColor"/></svg>
+    <p>As the evenings draw in and the lamps are lit, please accept this small box of sweets, baked with care and wrapped with gratitude. Thank you for the warmth you have brought to this year. May your hearth be bright, your table full, and the coming year kind to you.</p>
+    <div class="sig it">From my kitchen to yours</div>
+  </div>
+  <ul class="cameos" id="cameos" aria-label="Jump to a cookie"></ul>
+</header>
+
+<main class="band">
+  <div class="sec">
+    <h2>The Bill of Fare</h2>
+    <p class="it">Five confections, as you will find them in your box</p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Allergens come from the published recipes. Store-bought pieces like chocolate chips, cookie butter, sprinkles and gumdrops vary by brand, so check their labels if an allergy is serious. Everything was baked in the same home kitchen, and these cookies traveled together in one box.</p>
+</main>
+
+<footer class="band">
+  <h2>A Merry Season &amp; a Sweet New Year</h2>
+  <p>Best enjoyed beside a warm fire with tea, cocoa or something a little stronger.</p>
+</footer>
+
+<script>
+{
+/* Cookie data: edit names, notes and ingredients here */
+const cookies=[
+ {id:'rocky-road',name:'Holiday Rocky Road',by:'Sohla El-Waylly',
+  desc:'A no-bake, fudgy chocolate candy that tastes like the holidays. It has speculoos cookies and cookie butter, a little pumpkin spice, chewy gumdrops, marshmallows, salty toasted pecans, and sprinkles on top.',
+  ing:['Semisweet chocolate chips','Speculoos cookie butter','Speculoos cookies','Mini marshmallows','Spice drops or gumdrops','Toasted salted pecans','Pumpkin pie spice','Kosher salt','Sprinkles'],
+  contains:['Tree nuts (pecans)','Wheat','Soy and milk (likely, from the chocolate and cookies)'],
+  tags:['No-bake','Egg-free','Not vegetarian (marshmallows have gelatin)'],
+  credit:'Julia Gartland for The New York Times',
+  url:'https://cooking.nytimes.com/recipes/1026327-holiday-rocky-road'},
+ {id:'ginger-cheesecake',name:'Ginger Cheesecake Cookies',by:'Samantha Seneviratne',
+  desc:'Soft, molasses-y cookies made with three kinds of ginger (ground, fresh and crystallized) and a pinch of black pepper, each hiding a creamy cheesecake center.',
+  ing:['Cream cheese','Powdered sugar','Egg + egg yolk','Vanilla','Flour','Ground ginger','Fresh ginger','Crystallized ginger','Cinnamon','Black pepper','Molasses','Salted butter','Sugar','Baking soda','Sanding sugar'],
+  contains:['Milk','Egg','Wheat'],
+  tags:['Nut-free recipe','Vegetarian'],
+  credit:'Julia Gartland for The New York Times',
+  url:'https://cooking.nytimes.com/recipes/1026326-ginger-cheesecake-cookies'},
+ {id:'pistachio-snowballs',name:'Pistachio Snowballs',by:'Vaughn Vreeland',
+  desc:'A take on the wedding cookie that melts in your mouth: ground pistachios, butter and a little almond extract, tossed twice in powdered sugar.',
+  ing:['Raw pistachios','Powdered sugar','Unsalted butter','Egg yolk','Almond extract','Flour','Kosher salt'],
+  contains:['Tree nuts (pistachios, plus almond extract)','Milk','Egg','Wheat'],
+  tags:['Vegetarian'],
+  credit:'Mark Weinberg for The New York Times',
+  url:'https://cooking.nytimes.com/recipes/795627659-pistachio-snowballs'},
+ {id:'peppermint-pinwheels',name:'Peppermint Pinwheels',by:'Dan Pelosi',
+  desc:'Slice-and-bake butter cookies with red and white swirls like a peppermint candy, flavored with peppermint and vanilla and rolled in red sprinkles.',
+  ing:['Flour','Unsalted butter','Sugar','Egg + egg whites','Whole milk','Peppermint extract','Vanilla','Red food coloring','Red sugar sprinkles','Baking powder','Kosher salt'],
+  contains:['Milk','Egg','Wheat'],
+  tags:['Nut-free recipe','Vegetarian','Has red food dye'],
+  credit:'Mark Weinberg for The New York Times',
+  url:'https://cooking.nytimes.com/recipes/795552022-peppermint-pinwheel-cookies'},
+ {id:'technicolor',name:'Technicolor Cookies',by:'Samantha Seneviratne',
+  desc:'Crisp shortbread bars with lots of orange zest, cinnamon, ginger and cardamom, covered in poured ribbons of colorful royal icing. No two are the same.',
+  ing:['Flour','Unsalted butter','Sugar','Egg','Orange zest','Vanilla','Cinnamon','Ginger','Cardamom','Baking powder','Kosher salt','Powdered sugar','Meringue powder','Gel food coloring'],
+  contains:['Milk','Egg (including meringue powder)','Wheat'],
+  tags:['Nut-free recipe','Vegetarian','Has food dye'],
+  credit:'Johnny Miller for The New York Times',
+  url:'https://cooking.nytimes.com/recipes/1024779-technicolor-cookies'}
+];
+const roman=['I','II','III','IV','V'];
+const rule='<svg class="rule" viewBox="0 0 120 9" aria-hidden="true"><path d="M0 4.5h50M70 4.5h50" stroke="currentColor"/><path d="M60 .5l4 4-4 4-4-4z" fill="currentColor"/></svg>';
+
+document.getElementById('grid').innerHTML=cookies.map((c,i)=>`
+ <article class="card" id="${c.id}">
+  <figure class="ph"><img src="img/${c.id}.jpg" alt="${c.name}" loading="lazy" width="768" height="507"><figcaption>Photograph: ${c.credit}</figcaption></figure>
+  <div class="body">
+   <div class="no">No. ${roman[i]}</div>
+   <h3>${c.name}</h3>
+   <div class="by it">by ${c.by}</div>
+   ${rule}
+   <p>${c.desc}</p>
+   <div class="alg"><b>Contains:</b> ${c.contains.join(' · ')}</div>
+   <div class="tags"><b>Good to know:</b> ${c.tags.join(' · ')}</div>
+   <div class="ing"><b>Ingredients:</b> ${c.ing.join(', ')}</div>
+   <a class="go" href="${c.url}" target="_blank" rel="noopener">View the original recipe</a>
+   <div class="src">NYT Cooking</div>
+  </div>
+ </article>`).join('');
+
+document.getElementById('cameos').innerHTML=cookies.map((c,i)=>`<li><a href="#${c.id}" title="${c.name}"><img src="img/${c.id}.jpg" alt="${c.name}"><span>No. ${roman[i]}</span></a></li>`).join('');
+
+/* Warm string lights with sprigs of greenery, drawn to the real width */
+const L=document.getElementById('lights');
+const drawLights=()=>{const W=L.clientWidth,H=L.clientHeight,n=Math.max(7,Math.round(W/78)),sag=H*.36;let wire='M0 6',b='';
+ for(let i=0;i<n;i++){const x0=i*W/n,x1=(i+1)*W/n;wire+=` Q${(x0+x1)/2} ${6+sag*2} ${x1} 6`;}
+ for(let i=0;i<n;i++){const x=(i+.5)*W/n,y=6+sag,d=((i*37)%23)/5,lx=i*W/n;
+  b+=`<g transform="translate(${lx+W/n*.14} ${6+sag*.48})" fill="#2f4a36"><path d="M0 0c6-6 14-5 16 0c-6 4-12 4-16 0z"/><path d="M2 2c2 7-1 12-6 13c0-6 2-10 6-13z" fill="#3c5e45"/><circle cx="3" cy="-2" r="2.2" fill="#9e1b2b"/></g>
+   <g transform="translate(${x} ${y})"><circle cy="20" r="20" fill="#ffd79a" class="halo" style="animation-delay:-${d}s;filter:blur(8px)"/>
+   <rect x="-4" y="-2" width="8" height="9" rx="1.5" fill="#8f7444"/>
+   <path class="bulb" style="animation-delay:-${d}s" d="M0 6c6 0 8 8 8 13 0 7-4 11-8 11s-8-4-8-11c0-5 2-13 8-13z" fill="#ffe3b0"/>
+   <path d="M-1 12v9M1 12v9" stroke="#e7a64a" stroke-width=".8"/></g>`}
+ L.innerHTML=`<path d="${wire}" fill="none" stroke="#1a1410" stroke-width="2"/>${b}`;};
+const ro=new ResizeObserver(drawLights);ro.observe(L);
+
+/* A light fall of snow */
+let seed=21;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let f='';for(let i=0;i<26;i++){const sz=1.5+rnd()*3.5;f+=`<i class="flake" style="left:${rnd()*100}%;width:${sz}px;height:${sz}px;animation-duration:${14+rnd()*14}s;animation-delay:-${rnd()*26}s"></i>`}
+document.getElementById('snow').innerHTML=f;
+}
+</script>
+</body>
+</html>
