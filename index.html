@@ -1,598 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Get to Know Tim</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tim McMacken</title>
+  <meta name="description" content="Tim McMacken helps developers get unstuck. Notes on API support, documentation, AI tools, and a few projects.">
+  <meta name="theme-color" content="#000000">
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio - v3.7.0
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <link rel="preload" as="image" href="assets/img/space/earth.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <link href="assets/css/home.css" rel="stylesheet">
 </head>
-
 <body>
+  <a class="skip" href="#home">Skip intro</a>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+  <header class="site-header" id="site-header">
+    <a class="name" href="#home">Tim McMacken</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Tim McMacken</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://twitter.com/CmdMine" class="twitter" target="_blank"><i class="bx bxl-twitter"></i></a>
-          <a href="https://github.com/TMcMac/" class="github" target="_blank"><i class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/timmcmacken/" class="linkedin" target="_blank"><i class="bx bxl-linkedin"></i></a>
+  <main>
+    <!-- Scroll intro: assets/js/home.js maps scroll position onto this scene -->
+    <div class="intro" id="intro">
+      <div class="stage">
+        <div class="scene" id="scene">
+          <div class="earth">
+            <img src="assets/img/space/earth.jpg" width="1200" height="1200" alt="The whole Earth seen from space">
+            <canvas id="globe" aria-hidden="true"></canvas>
+          </div>
+          <p class="together">We’re in this together</p>
+          <img class="moon" src="assets/img/space/moonscape.jpg" width="3200" height="808" alt="The empty surface of the Moon, scattered with boulders below rounded hills">
+        </div>
+        <div class="hello" id="hello">
+          <h1>Hi, I’m Tim.</h1>
+          <p>I help developers get unstuck. Away from the keyboard I’m a cyclist, a baker, and an all-around nerd.</p>
         </div>
       </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-          <!-- <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li> -->
-          <!-- <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li> -->
-        </ul>
-      </nav><!-- .nav-menu -->
+      <span class="home-anchor" id="home"></span>
     </div>
-  </header><!-- End Header -->
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Tim McMacken</h1>
-      <p>I'm a <span class="typed" data-typed-items="Software Engineer!, Cyclist!, Crafter!, End-User Advocate!, Baker!, Traveler"></span></p>
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
     <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>About</h2>
-          <p> Midwest-raised and west coast based, I bring the best of genuine friendliness and 
-            fast-moving tech-driven ingenuity to the team I am a cyclist, baker, and all-around 
-            nerd who loves treating friends old and new to a homecooked meal. I'm a Michigan grad, 
-            a San Francisco startup veteran, a world traveler, and looking forward to the next adventure.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Fullstack Software Engineer</h3>
-            <p class="fst-italic">
-              As a software engineer, I am following my passion for driving positive impact. 
-              Whether a project is big or small, I want to use my time to build software 
-              solutions that help people. I take pride in pouring my heart and soul into the work 
-              that I do and want to bring that to a great new project.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Bday:</strong> <span>May 1</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>This one!</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>(415) 390-5911</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>San Francisco, USA</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Cake or Pie:</strong> <span>Absolutely Pie!</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>BA History UMich</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>timmcmackenjr at gmail</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <p></p>
-          </div>
-        </div>
-
+      <div>
+        <h2>About</h2>
+        <p>I was raised in the Midwest, spent my startup years in San Francisco, and now live in Madison, Wisconsin.</p>
+        <p>I studied history at the University of Michigan, where I also sang in the Men’s Glee Club, and later trained as a full-stack software engineer at Holberton School in Tulsa.</p>
+        <p>I love to travel, and I love feeding friends old and new a home-cooked meal. If you’re wondering, it’s pie over cake. Absolutely pie.</p>
       </div>
-    </section><!-- End About Section -->
+      <img src="assets/img/profile-img.jpg" width="600" height="600" loading="lazy" alt="Tim in a beanie, looking out over a forested mountain valley">
+    </section>
 
-    <!-- ======= Facts Section =======
-    <section id="facts" class="facts">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Facts</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+    <section id="work">
+      <h2>What I do</h2>
+      <div class="notes">
+        <div>
+          <h3>Support</h3>
+          <p>I’ve worked in fintech as a product support engineer, helping clients with API development and integration, and working alongside engineering on root cause analysis and fast resolutions.</p>
+          <p class="tools">REST and WebSocket APIs, Datadog, Apigee, SQL, Jira, Zendesk</p>
         </div>
-
-        <div class="row no-gutters">
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
-            <div class="count-box">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Happy Clients</strong> consequuntur quae</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
-            <div class="count-box">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Projects</strong> adipisci atque cum quia aut</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
-            <div class="count-box">
-              <i class="bi bi-headset"></i>
-              <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hours Of Support</strong> aut commodi quaerat</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
-            <div class="count-box">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Hard Workers</strong> rerum asperiores dolor</p>
-            </div>
-          </div>
-
+        <div>
+          <h3>Documentation</h3>
+          <p>I like making complicated things clear. I rebuilt a brokerage’s API docs, OpenAPI specs included, and moved them to a modern platform.</p>
+          <p class="tools">OpenAPI, JSON and YAML, technical writing, knowledge bases</p>
         </div>
-
+        <div>
+          <h3>AI and code</h3>
+          <p>I helped develop, test, and document an MCP server that connects AI assistants like Claude to a brokerage platform.</p>
+          <p class="tools">Model Context Protocol, Python, JavaScript, HTML and CSS, Git</p>
+        </div>
       </div>
-    </section> End Facts Section -->
+    </section>
 
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li>
+          <h3><a href="https://github.com/AccelAI/Mentor-Matching">LXAI Mentor Matching</a></h3>
+          <p>A Python engine that cleans up application data and pairs mentees with mentors for LatinX in AI’s mentorship program.</p>
+        </li>
+        <li>
+          <h3><a href="https://docs.google.com/presentation/d/15W762ICoFed6ytx8uBowgn8iLVgFC_4EnFykVRassFU/edit?usp=sharing">Bike lane tracking</a></h3>
+          <p>Computer vision on a Jetson Nano that measured bike lane use in downtown Tulsa, built with the city’s Urban Data Pioneers.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/TMcMac/TulsaBoomTown">Tulsa Boomtown</a></h3>
+          <p>A love letter to Tulsa’s tech scene, with a job board for local and remote work. Built with three classmates.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/TMcMac/holberton-smiling-school">Smile School</a></h3>
+          <p>A complete Bootstrap site built from nothing but a Figma file.</p>
+        </li>
+      </ul>
+    </section>
 
-        <div class="section-title">
-          <h2>Skills</h2>
-          <p> Always striving to improve my knowledge base and learn new languages, stacks, and skills</p>
-        </div>
+    <section id="contact">
+      <h2>Say hello</h2>
+      <p class="links">
+        <a href="mailto:timmcmackenjr@gmail.com">Email</a>
+        <a href="https://github.com/TMcMac/">GitHub</a>
+        <a href="https://twitter.com/CmdMine">Twitter</a>
+      </p>
+    </section>
+  </main>
 
-        <div class="row skills-content">
+  <footer>
+    <p>© 2026 Tim McMacken. Moon photograph: NASA, Apollo 17. Earth: NASA Blue Marble, with clouds adapted from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </footer>
 
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">People Ops & Project Mgmt <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">HTML/CSS <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">Python <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">C <i class="val">60%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Java <i class="val">35%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Skills Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>I've had some great opportunities to work at a variety of companies in various industries which has produced a unique and diverse set of skills including client support/success, web development, python for data science, community management, social media marketing, and office potluck specialist.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Sumary</h3>
-            <div class="resume-item pb-0">
-              <h4>Tim McMacken</h4>
-              <p><em>Newly minted Software Engineer working to break into tech. 3+ years working at early-stage startups in client-facing roles. Ready to be your next hire!</em></p>
-              <ul>
-                <li>Based in San Francisco CA</li>
-                <li>(415) 390-5911</li>
-                <li>timmcmackenjr at gmail.com</li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Fullstack Software Engineering Program</h4>
-              <h5>2020 - 2022</h5>
-              <p><em>Holberton School - Tulsa OK</em></p>
-              <p>Project-Based hybrid approach to computer science education with focus on Full Stack software engineering utilizing C, Python, HTML/CSS, JavaScript, and LAMP Stack</p>
-            </div>
-            <div class="resume-item">
-              <h4>Bachelor of History</h4>
-              <h5>2007 - 2011</h5>
-              <p><em>University of Michigan, Ann Arbor MI</em></p>
-              <p>Built my own course of study in early modern world focusing on the connective threads of great game politics on global events and trends. Also sang in the Men's Glee Club.</p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Technical Customer Success Manager</h4>
-              <h5>Oct 2017 - Jun 2019</h5>
-              <p><em>OpenInvest, San Francisco CA </em></p>
-              <ul>
-                <li>Onboarded $2.5MM in assets to the platform</li>
-                <li>Maintained a 98% client retention rate</li>
-                <li>Led weekly meetings on client support needs with CTO and Sr engineering team for Jira prioritization.</li>
-                <li>Point of contact for B2C interactions, providing front line support for clients comprising $12MM assets under management</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Sr Technical Client Support & Community Manager</h4>
-              <h5>Mar 2017 - Oct 2017</h5>
-              <p><em>Molekule, San Francisco CA</em></p>
-              <ul>
-                <li>Founded the support team and grew it from 1 individual to 11 during a 4x user growth period</li>
-                <li>Recruited a network of advocates and influencers across various social media platforms</li>
-                <li>Worked directly with the engineering team and C-suite while advocating for the end-user experience</li>
-                <li>Led customer education on the science and efficacy of a medical-grade air purification system</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <p>Happy to send my full resume, just drop me a line via email or LinkedIn.</a></p>
-      </div>
-    </section><!-- End Resume Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <p>As a newer engineer I have had a great time trying different things and learning along the way. I'm looking forward to getting deeper into Python and data science as I work to grow my skills and my portfolio.</p>
-        </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/mentoring-1.png" class="img-fluid" alt="LXAI Mentor Matching">
-              <div class="portfolio-info">
-                <h4>LXAI Mentor Matching</h4>
-                <p>ML-powered mentor matching platform</p>
-              </div>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/mentoring-1.png" data-gallery="portfolioGallery" class="portfolio-lightbox" title="LXAI Mentor Matching Project"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-lxaimm.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="Tulsa Boomtown">
-              <div class="portfolio-info">
-                <h4>Tulsa Boomtown</h4>
-                <p>City hype site - Holberton capstone</p>
-              </div>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Tulsa Boomtown Hype Site"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-tbt.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="Urban Data Pioneers">
-              <div class="portfolio-info">
-                <h4>Urban Data Pioneers</h4>
-                <p>Image recognition for bike lane tracking</p>
-              </div>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Urban Data Pioneers - Image Recognition"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-udp.html" title="Urban Data Pioneers Project"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="Smile School">
-              <div class="portfolio-info">
-                <h4>Smile School</h4>
-                <p>Bootstrap portfolio project</p>
-              </div>
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Smile School - Bootstrap Project"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details-smile.html" title="Smile School Project"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div> -->
-
-          <!-- <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Web 3"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div> -->
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-
-    
-
-    <!-- ======= Testimonials Section =======
-    <section id="testimonials" class="testimonials section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Testimonials</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-        </div>
-
-        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="400">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-              </div>
-            </div>
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-    </section><!-- End Testimonials Section -->
-
-    <!-- ======= Contact Section ======= 
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>Feel free to reach out and touch base</p>
-        </div>
-
-        <div class="row" data-aos="fade-in">
-
-          <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>Tulsa OK, 74114</p>
-              </div>
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>timmcmackenjr@gmail.com</p>
-              </div>
-
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+1 510 693 8549</p>
-              </div>
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25775.36461582985!2d-95.9741952!3d36.14414705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1638473127667!5m2!1sen!2sus" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
-            </div>
-
-          </div>
-
-          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="form-group col-md-6">
-                  <label for="name">Your Name</label>
-                  <input type="text" name="name" class="form-control" id="name" required>
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="name">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="name">Subject</label>
-                <input type="text" class="form-control" name="subject" id="subject" required>
-              </div>
-              <div class="form-group">
-                <label for="name">Message</label>
-                <textarea class="form-control" name="message" rows="10" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>Tim McMacken 2025</span></strong>
-      </div>
-      <div class="credits">
-
-      </div>
-    </div>
-  </footer><!-- End  Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/js/earth.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
-
 </html>

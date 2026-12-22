@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  --ink: #f1efea;
+  --regolith: #a9a7a2;
+  --line: #34332f;
+  --ocean: #8fbdf0;
+  /* Side margins grow on wide screens so everything shares one 74rem column */
+  --gutter: max(clamp(1.5rem, 6vw, 6rem), (100vw - 74rem) / 2);
+  --header: 4.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #000; scroll-padding-top: var(--header); }
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--ink);
+  font: 400 1.1875rem/1.6 Jost, Futura, "Century Gothic", sans-serif;
+}
+
+img { display: block; }
+a { color: inherit; }
+a:hover { color: var(--ocean); }
+:focus-visible { outline: 2px solid var(--ocean); outline-offset: 4px; }
+
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 300; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 9vw, 6.5rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.01em; margin-bottom: 2.5rem; }
+h3 { font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
+
+.skip {
+  position: fixed; top: 1rem; left: 1rem; z-index: 20;
+  padding: .5rem 1rem; background: var(--ink); color: #000;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+/* Header */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  min-height: var(--header);
+  padding: .75rem var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  background: #000;
+}
+.site-header a { text-decoration: none; padding: .5rem 0; }
+.site-header nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
+.name { font-weight: 500; white-space: nowrap; }
+
+/* Intro. JS sets --rise, --lift, --scale and the opacities from scroll position. */
+.intro { position: relative; }
+.stage { position: relative; height: 100vh; overflow: hidden; }
+.js .intro { height: 400vh; }
+.js .stage { position: sticky; top: 0; }
+.home-anchor { position: absolute; bottom: 100vh; }
+html:not(.js) .home-anchor { bottom: auto; top: 0; }
+
+.scene { position: absolute; inset: 0; --rise: 0; --lift: 0; --scale: 1; }
+
+.earth {
+  position: absolute; left: 50%; top: 50vh; top: 50svh;
+  width: min(62vh, 84vw); aspect-ratio: 1;
+  transform: translate(-50%, -50%) translateY(calc(var(--lift) * -16vh));
+  will-change: transform;
+}
+.earth img, .earth canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.earth img { transform: scale(var(--scale)); }
+/* The canvas draws the globe at the current scale itself, which keeps it sharp */
+.earth canvas { visibility: hidden; }
+.earth.live canvas { visibility: visible; }
+.earth.live img { visibility: hidden; }
+
+.together {
+  position: absolute; inset: 54vh 1rem auto;
+  text-align: center;
+  font-size: clamp(1.625rem, 4.2vh + .6vw, 3.25rem); font-weight: 300; line-height: 1.1;
+  opacity: 0;
+}
+
+.moon {
+  /* Wide enough to span the screen and tall enough to reach its bottom edge */
+  --w: max(100vw, 195vh);
+  position: absolute; left: 50%; top: calc(67vh - var(--w) * .04);
+  width: var(--w); max-width: none; height: auto;
+  -webkit-mask: url(../img/space/moonscape-mask.png) 0 0 / 100% 100%;
+  mask: url(../img/space/moonscape-mask.png) 0 0 / 100% 100%;
+  transform: translate(var(--x, -50%), calc((1 - var(--rise)) * 50vh));
+  will-change: transform;
+}
+
+.hello {
+  position: absolute; inset: 0;
+  padding: var(--header) var(--gutter) 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+}
+.hello p { max-width: 32ch; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.45; color: var(--regolith); }
+
+/* Before JS has run, show only what the opening frame should contain */
+.js .hello, .js .site-header { opacity: 0; visibility: hidden; }
+html:not(.js) .scene { display: none; }
+
+/* Content */
+section { padding: clamp(5rem, 12vh, 8rem) var(--gutter); }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 3rem clamp(3rem, 8vw, 8rem); align-items: center; }
+.about p { max-width: 58ch; }
+.about p + p { margin-top: 1.25rem; }
+.about img { width: 100%; height: auto; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); }
+.notes p { margin-top: .75rem; }
+.notes .tools { color: var(--regolith); font-size: 1.0625rem; }
+
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .5rem 3rem;
+  padding: 1.75rem 0; border-top: 1px solid var(--line);
+}
+.projects p { max-width: 58ch; color: var(--regolith); }
+.projects a, .links a { text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: var(--regolith); }
+
+.links { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; font-size: 1.5rem; }
+
+footer { padding: 2rem var(--gutter) 3rem; color: var(--regolith); font-size: 1rem; }
+
+@media (max-width: 46rem) {
+  .site-header { flex-wrap: wrap; row-gap: 0; }
+  .site-header nav { width: 100%; justify-content: space-between; }
+  :root { --header: 6.5rem; }
+  .about, .projects li { grid-template-columns: minmax(0, 1fr); }
+  .about img { max-width: 20rem; }
+}
+
+/* Slide the panorama over on phones to frame the valley and the large boulders */
+@media (max-width: 46rem) and (orientation: portrait) {
+  .moon { --x: -59%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
